@@ -1,0 +1,47 @@
+# Data {#sec-data}
+
+## Source and sample
+
+**The analysis uses the regular sample of the BPJS Kesehatan Sample Data, covering about one per cent of JKN members.** In the latest membership snapshot, the sample comprises `r N$n_gp_raw$text` sampled members aged 60 years or more, and weighting projects the sample to `r N$n_gp_wt$text` million elderly members. The paper reads three raw files for 2015 to 2024: the member file (one row per member and member-year), the hospital claims file (FKRTL) and seven partitions of the primary care claims file (FKTP). Each member has a weight, *PSTV15*. The weight projects the sample to all JKN members, so every weighted figure is a national projection of the sample. The paper reads and cleans the sample's raw files, then computes every table itself [@fatimah2025].
+
+## Cohort and age groups {#sec-data-cohort}
+
+**The cohort includes every member aged 45 years or more on a claim date who has at least one primary care or hospital claim. The elderly cohort comprises members aged 60 years or more at the latest claim.** Age is the service year minus the member's birth year, and a patient belongs to the age group for the patient's age at the latest claim. A patient who turns 60 years during the window is therefore elderly. Patient-level measures (number of conditions, visits and cost) cover all claims from 2015 to 2024 for each patient, including claims at ages 45 to 59 years. The age of 60 years follows the definition of an older person in the regulation on health services at the community health centre [@permenkes67]. The pre-elderly group, aged 45 to 59 years, serves as a comparator. The older groups are young-old (60 to 69 years), middle-old (70 to 79 years) and oldest-old (80 years or more). The analysis cohort contains `r N$n_cohort$text` patients among `r N$n_member45$text` sampled members aged 45 years or more, of whom `r N$n_el$text` are elderly (@tbl-cohort, @tbl-strata). Of the patients, `r N$n_fktp_pts$text` have a primary care claim, `r N$n_fkrtl_pts$text` have a hospital claim and `r N$n_inp_pts$text` have at least one inpatient stay.
+
+```{r}
+#| label: tbl-cohort
+#| tbl-cap: "How the analysis cohort is formed, sample numbers"
+t_cohort()
+```
+
+*Note.* Unit: patients, sample counts. Age is calculated at the date of the claim from the birth date of the member. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Patients aged 45 years or more by age group, weighted and sample"
+t_strata()
+```
+
+*Note.* Unit: patients. The weighted figure is a national projection of the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## Definitions and measures {#sec-data-defs}
+
+**Every measure of the paper has one unit, one denominator and one source field, and the units are patients, visits, claims or inpatient episodes.** The analysis counts each patient once, regardless of the number of claims. A visit or claim is one service record, and an inpatient episode is one hospital stay. Table captions specify the unit.
+
+The *first contact* is a patient's earliest claim from the sixtieth birthday onward within 2015 to 2024. When a primary care claim and a hospital claim carry the same date, the contact counts as primary care. When several claims share the date, the claim with the smallest claim number is used. The measure covers only the first observed contact within the window and cannot establish the first contact of a lifetime.
+
+*Geriatric syndromes* are conditions such as delirium, falls, incontinence and frailty that are common in older people and have several causes [@inouye2007]. A *chronic condition* is present when an ICD-10 code for the condition starts a diagnosis entry in one of five hospital diagnosis fields (the admission diagnosis, the primary diagnosis, the two secondary diagnosis fields and the list of further diagnoses) or in one of two primary care diagnosis fields. The paper lists code ranges defining fourteen chronic conditions and eighteen geriatric syndromes. The *principal diagnosis* of a hospital claim is the first non-empty admission, primary, secondary or further diagnosis field, cut to three characters. Patients with no diagnosis field on any claim lack information on the condition and count as having no condition in the condition count. Shares by age group include only patients with information.
+
+The *served rate* of a province is the number of elderly patients, weighted, per 1,000 elderly members of the province in the latest snapshot of the member file. The served rate is cumulative over ten years because the numerator counts each member once if the member had a claim at any time from 2015 to 2024. *Ambulatory care sensitive conditions* are conditions whose admission primary care can often prevent [@billings1993; @purdy2009]. The ten conditions in the analysis are diabetes (E10-E14), heart failure (I50), hypertension (I10-I11), bacterial pneumonia (J13-J18), chronic obstructive pulmonary disease (J40-J44), angina (I20), asthma (J45-J46), cellulitis (L03-L04), dehydration (E86) and urinary tract infection (N39). A *readmission* is another inpatient episode for the same patient starting within 30 or 90 days after discharge. *Multimorbidity* is the presence of two or more chronic conditions [@barnett2012]. The *cost* is the verified amount (FKL48) of hospital claims with a verified amount above zero. The claimed amount (FKL47) is not used.
+
+## What the checks of the data found {#sec-data-checks}
+
+**The data checks counted six features limiting what the analysis can say.** First, the hospital file's admission diagnosis field (FKL15A) is empty in 2015 and 2016 and for part of 2017 and 2018. The primary diagnosis field (FKL16) is complete in the same years, so the analysis uses both the primary and admission diagnosis fields. Second, hospital claims for elderly patients record a referral number from primary care for `r N$rr17$text` of claims in 2017, `r N$rr18$text` in 2018 and between `r N$rr19$text` and `r N$rr20$text` from 2019. The share of referrals that start in primary care is therefore a lower bound. Third, `r N$fd_empty$text` primary care claims in the cohort lack a diagnosis code, and the diagnosis tables exclude claims without a code. Fourth, the recorded year of death (PSTV18) and death in hospital capture only part of all deaths. Fifth, the table on the registered primary care facility (@tbl-member-faskes) uses a population of `r N$mf_n$text` members that the paper could not derive again from the member file; the table carries the published values. Sixth, `r N$sr_unk_w$text` million elderly members have no province recorded, and the province tables list members with no recorded province under *Unknown*. The pass count for the arithmetic checks in @tbl-qa is `r N$qa_ok$text` out of `r N$qa_n$text`.
+
+```{r}
+#| label: tbl-qa
+#| tbl-cap: "Arithmetic checks on the tables of the paper"
+t_qa()
+```
+
+*Note.* Observed and expected values come from the tables computed in the paper. *Source:* this study.

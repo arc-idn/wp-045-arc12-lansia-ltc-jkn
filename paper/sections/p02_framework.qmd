@@ -1,0 +1,41 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of an older person in claims
+
+**Claims record care for older people at four steps in the pathway, and the framework specifies what each step should show.** An older person first enters the scheme through primary care. A *Puskesmas* or primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP) receives a capitation payment and runs the chronic disease programme *Prolanis* [@permenkes67]. A referral then sends the patient to a hospital or another referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). The INA-CBG case-based tariff pays for care at the referral facility. Hospital care includes outpatient clinic visits and inpatient admissions. Over the years, outcomes appear in claims as geriatric syndromes, chronic conditions, avoidable admissions, readmission, death in hospital and cost. @fig-framework shows the pathway steps, the hypotheses for each step and the part of care need outside the claims.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care of an older person in JKN: four steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses that concern the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Six hypotheses state in advance what claims should show if the pathway works as the programme intends.** The hypotheses followed earlier descriptions of the same data, and the paper examines each by description alone. The paper makes no claim of prior registration. Each hypothesis identifies evidence the claims cannot supply. The Discussion examines the exhibits for each hypothesis (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+tab(data.frame(
+  Hypothesis = c("H1 Growth and concentration", "H2 Primary care as the door", "H3 Hospital care of chronic conditions", "H4 Geriatric syndromes recorded rarely", "H5 Concentrated cost", "H6 Unequal service"),
+  Expectation = c(
+    "The number of older patients served rises with the years of the scheme and concentrates in Java, where the older population lives.",
+    "Most older patients enter through primary care, and the share entering through a direct admission rises with age.",
+    "Hospital care of older people concerns chronic cardiometabolic conditions, and a share of the admissions concerns conditions that primary care could prevent.",
+    "Dementia, frailty, delirium and incontinence are recorded far less often than the community burden suggests, and the records rise with age.",
+    "A small share of patients carries a large share of the verified spending, and the spending per patient rises with the number of chronic conditions.",
+    "The number of patients served per elderly member differs between provinces and membership segments, with fewer patients served in the east and among subsidised members."),
+  `Evidence missing from claims` = c(
+    "Older people who never reach a facility and older people served outside the scheme.",
+    "Referrals at facilities that do not report the referral number; emergency access.",
+    "Blood pressure, glucose control and medicines dispensed.",
+    "Functional scores, cognitive tests and care at home by the family.",
+    "Costs paid by patients and the cost of care at home.",
+    "Household wealth: the membership segment is the only proxy."),
+  check.names = FALSE))
+```
+
+*Note.* The hypotheses are discussed in @sec-discussion-hyp. *Source:* this study.

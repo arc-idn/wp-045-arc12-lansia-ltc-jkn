@@ -1,0 +1,529 @@
+# Results {#sec-results}
+
+## RQ1: How many elderly patients does JKN serve, and who are the patients? {#sec-results-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**JKN served `r N$el24$text` million patients aged 60 years or more in 2024 in the national projection, `r N$el_fold$text` times the `r N$el15$text` million of 2015.** The sample counts `r N$el15_raw$text` elderly patients in 2015 and `r N$el24_raw$text` in 2024, a rise of `r N$el_fold_raw$text` times. Patients aged 60 years or more made up `r N$el_share24$text` of all patients aged 45 years or more in 2024, compared with `r N$el_share15$text` in 2015 (@tbl-prev-year, @fig-prev-year). The rise was uneven. The elderly patient count almost doubled from `r N$el16$text` million in 2016 to `r N$el17$text` million in 2017. Meanwhile, weighted primary care visits by the cohort rose from `r N$v_fktp16$text` million to `r N$v_fktp17$text` million (@fig-util-year). The claims cannot separate scheme growth from the completeness of early records, so the 2015 and 2016 levels may understate use.
+
+```{r}
+#| label: tbl-prev-year
+#| tbl-cap: "Patients aged 45 years or more and aged 60 years or more served per year, 2015-2024"
+t_prev_year()
+```
+
+*Note.* Unit: unique patients per service year, sample and weighted. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+```{r}
+#| label: fig-prev-year
+#| fig-cap: "**The number of patients served rose in every year except 2020, and the group aged 60 years or more is about two fifths of all patients.** Weighted unique patients aged 45 years or more per service year, by age group. Companion: @tbl-prev-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5
+f_prev_year()
+```
+
+**The number of elderly patients fell by `r N$dip20$text` from 2019 to 2020 and by `r N$dip21$text` from 2019 to 2021, and passed the level of 2019 again in 2022.** The fall agrees in direction with lower health service use in the first pandemic year. A systematic review of `r N$ext_moy_n$text` studies reported median reductions of `r N$ext_moy_all$text` in services, `r N$ext_moy_visits$text` in visits and `r N$ext_moy_adm$text` in admissions [@moynihan2021]. A study of the same Indonesian sample reported falls of `r N$ext_ram_out$text` in hospital outpatient visits, `r N$ext_ram_inp$text` in inpatient visits and `r N$ext_ram_pri$text` in primary care visits for patients with cardiovascular disease [@ramadani2024]. From 2019 to 2020, weighted visits by the cohort aged 45 years or more fell by `r N$v_out_dip$text` in hospital outpatient care, `r N$v_inp_dip$text` in inpatient care and `r N$v_fktp_dip$text` in primary care. The patient count fell less than the visit count because patients with even one visit still count. The claims cannot say whether the fall reflects fewer needs met or fewer claims submitted.
+
+```{r}
+#| label: fig-covid
+#| fig-cap: "**The number of elderly patients fell in 2020 and 2021 and recovered in 2022.** Weighted unique patients aged 60 years or more per service year; the shaded band marks 2020 and 2021. Companion: @tbl-prev-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.2
+f_covid()
+```
+
+```{r}
+#| label: fig-visiting
+#| fig-cap: "**The number of elderly patients served rose in every year except 2020 and 2021.** Weighted unique patients aged 60 years or more per service year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.6
+f_visiting()
+```
+
+### Age, sex, membership segment and island {#sec-rq1-profile}
+
+**Women are the majority of the elderly patients, and the majority grows with age.** Women account for `r N$fem_el$text` of patients and `r N$fem_gp$text` of elderly members. The female share was `r N$fem_6069$text` among patients aged 60 to 69 years and `r N$fem_80$text` among patients aged 80 years or more. Women outnumber men in every five-year age group among patients aged 45 years or more, with the widest majority at 80 years or more (@fig-pyramid).
+
+```{r}
+#| label: fig-pyramid
+#| fig-cap: "**Women outnumber men in every age group, most clearly in the oldest groups.** Weighted unique patients aged 45 years or more by five-year age group and sex. Companion: the file of the figure in the folder of outputs. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5.4
+f_pyramid()
+```
+
+**The elderly patients are younger than the elderly members, but the comparison mixes two reference dates.** Of the elderly patients, `r N$y_el$text` are aged 60 to 69 years, `r N$m_el$text` are aged 70 to 79 years and `r N$o_el$text` are aged 80 years or more. The corresponding shares of elderly members are `r N$y_gp$text`, `r N$m_gp$text` and `r N$o_gp$text`, with a representation index for the oldest-old group of `r N$ri_old$text` (@tbl-characteristics, @tbl-repr). The comparison uses age at the latest claim for patients and age in 2024 for members. The oldest-old members therefore include people aged 70 to 79 years at the latest claim. The difference for the oldest age group therefore overstates the service gap.
+
+```{r}
+#| label: tbl-characteristics
+#| tbl-cap: "Characteristics of the elderly patients and of all elderly members, weighted column per cent"
+t_characteristics()
+```
+
+*Note.* Unit: elderly patients (weighted) and elderly members of the regular sample aged 60 years or more in the latest snapshot. Island shares exclude members with an unknown province. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+**Java holds `r N$java_el$text` of the elderly patients against `r N$java_gp$text` of the elderly members, and Maluku and Papua hold `r N$mp_el$text` against `r N$mp_gp$text`.** The representation index of Maluku and Papua is `r N$ri_mp$text` (@fig-geo-island, @tbl-repr). Java’s three most populous provinces account for `r N$top3_prov$text` of elderly patients: East Java `r N$jatim$text`, Central Java `r N$jateng$text` and West Java `r N$jabar$text` (@tbl-geo-prov).
+
+```{r}
+#| label: fig-geo-island
+#| fig-cap: "**Java holds almost two thirds of the elderly patients.** Weighted unique patients aged 60 years or more by island of residence, with the share of all elderly patients. Companion: @tbl-geo-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.4
+f_geo_island()
+```
+
+```{r}
+#| label: tbl-geo-prov
+#| tbl-cap: "The 15 provinces with the most elderly patients"
+t_geo_prov()
+```
+
+*Note.* Unit: unique patients aged 60 years or more, sample and weighted. Members with no province recorded are not shown among the 15 provinces. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+**The subsidised segments hold `r N$pbi_el$text` of the elderly patients against `r N$pbi_gp$text` of the elderly members, and differ in the care levels reached.** The nationally subsidised segment (PBI APBN) accounts for `r N$pbi_apbn_el$text` of patients and `r N$pbi_apbn_gp$text` of members, and the regionally subsidised segment (PBI APBD) for `r N$pbi_apbd_el$text` of patients and `r N$pbi_apbd_gp$text` of members. The self-paying informal segment (PBPU) accounts for `r N$pbpu_el$text` of patients and `r N$pbpu_gp$text` of members, and the salaried segment (PPU) for `r N$ppu_el$text` of patients and `r N$ppu_gp$text` of members (@tbl-characteristics). Subsidised members account for `r N$pbi_fktp$text` of patients with a primary care claim and `r N$pbi_fkrtl$text` of patients with a hospital claim. Of patients with a primary care claim, `r N$c3_fktp$text` hold ward class III, the lowest class, compared with `r N$c3_fkrtl$text` of patients with a hospital claim.
+
+### Patients seen over a longer period {#sec-rq1-stable}
+
+**Patients observed from 2019 or earlier to 2022 or later carry more recorded conditions than all elderly patients, so the burden of the whole cohort is a lower bound.** The stable subcohort (`r N$n_stable$text` patients) compared with all elderly patients shows hypertension in `r N$st_ht$text` versus `r N$al_ht$text`, diabetes in `r N$st_dm$text` versus `r N$al_dm$text`, ischaemic heart disease in `r N$st_ihd$text` versus `r N$al_ihd$text` and any admission in `r N$st_inp$text` versus `r N$al_inp$text` (@tbl-stable). Longer observation allows more codes to accumulate. Some cohort patients appear in only one year.
+
+```{r}
+#| label: tbl-stable
+#| tbl-cap: "All elderly patients and the stable subcohort observed from 2019 or earlier to 2022 or later"
+t_stable()
+```
+
+*Note.* Unit: elderly patients, weighted shares. The stable subcohort has a first claim in 2019 or earlier and a last claim in 2022 or later. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+## RQ2: Through which door do older people enter, and how do primary care and hospital care connect? {#sec-results-rq2}
+
+### Entry at the first contact {#sec-rq2-entry}
+
+**Most elderly patients enter the scheme through primary care: `r N$e_fktp$text` of the `r N$e_n$text` patients had a primary care claim at the first observed contact, `r N$e_out$text` went to hospital outpatient care and `r N$e_inp$text` were admitted directly.** The shares are calculated in the sample (@fig-entry-overall, @tbl-entry). The entry point is the first contact observed within the window and cannot establish where an older person first sought care.
+
+```{r}
+#| label: fig-entry-overall
+#| fig-cap: "**Four in five elderly patients enter through primary care.** Share of the elderly patients by the entry point at the first observed contact, sample. Companion: @tbl-entry. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_entry_overall()
+```
+
+```{r}
+#| label: tbl-entry
+#| tbl-cap: "Entry point of the elderly patients at the first observed contact"
+t_entry()
+```
+
+*Note.* Unit: unique elderly patients. Shares use the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The share of patients admitted directly rises with age: `r N$eb2_inp$text` of the patients aged 60 to 69 years, `r N$eb3_inp$text` of the patients aged 70 to 79 years and `r N$eb4_inp$text` of the patients aged 80 years or more entered through an admission.** The share entering through primary care falls from `r N$eb2_fktp$text` to `r N$eb4_fktp$text` across the same age groups (@fig-entry-band). The pattern of entry is consistent with more acute presentation in the oldest age groups. The claims cannot show severity at entry.
+
+```{r}
+#| label: fig-entry-band
+#| fig-cap: "**The older the patient, the larger the share that enters through an admission.** Share of the elderly patients by entry point and age group at the first contact, sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.8
+f_entry_band()
+```
+
+**Subsidised members enter more often through primary care than other members: `r N$es_pbi_fktp$text` of the subsidised patients against `r N$es_non_fktp$text` of the other patients, while `r N$es_non_inp$text` of the other patients and `r N$es_pbi_inp$text` of the subsidised patients were admitted directly.** The share entering through primary care rose from `r N$ey15_fktp$text` in 2015 to `r N$ey17_fktp$text` in 2017 and stood at `r N$ey24_fktp$text` in 2024. The share admitted directly fell from `r N$ey15_inp$text` in 2015 to `r N$ey17_inp$text` in 2017 and stood at `r N$ey24_inp$text` in 2024 (@fig-entry-seg-year). The observation window contains few early primary care claims, so the early years may overstate direct entry to hospital.
+
+```{r}
+#| label: fig-entry-seg-year
+#| fig-cap: "**Subsidised patients enter through primary care more often, and the entry through primary care rose after 2016.** A: share of the elderly patients by entry point and membership group, weighted. B: share of the elderly patients by entry point and year of the first contact, sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_entry_seg_year()
+```
+
+**Of the patients who entered directly to a hospital outpatient clinic or ward, `r N$ec_c$text` went to a class C hospital, `r N$ec_b$text` to a class B hospital, `r N$ec_d$text` to a class D hospital and `r N$ec_a$text` to a class A hospital.** The most frequent diagnoses at the first contact are hypertension, other soft tissue disorders (ICD-10 M79) and acute upper respiratory infection (@tbl-entry-class, @tbl-entry-dx).
+
+```{r}
+#| label: tbl-entry-class
+#| tbl-cap: "Hospital class of the elderly patients who entered directly to a hospital"
+t_entry_class()
+```
+
+*Note.* Unit: unique elderly patients with a hospital entry. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-entry-dx
+#| tbl-cap: "The 12 most frequent diagnoses at the first contact of the elderly patients"
+t_entry_dx()
+```
+
+*Note.* Unit: unique elderly patients. The table excludes codes for administrative contacts (Z) and claims without a diagnosis code. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Use of primary care and hospital care {#sec-rq2-levels}
+
+**Almost half of the elderly patients used both levels of care, `r N$cov_both$text` used primary care only and `r N$cov_fkrtl$text` used hospital care only.** The weighted patient counts are `r N$cov_both_w$text` million for both levels and `r N$cov_fktp_w$text` million for primary care only (@tbl-coverage). Among the `r N$prol_tot$text` patients aged 45 years or more with a primary care claim, `r N$prol_ht$text` (`r N$prol_ht_sh$text`) had a diagnosis of hypertension and `r N$prol_dm$text` (`r N$prol_dm_sh$text`) a diagnosis of diabetes in primary care, the two conditions of the chronic disease programme *Prolanis*.
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Elderly patients by level of care used"
+t_coverage()
+```
+
+*Note.* Unit: unique patients aged 60 years or more, weighted and sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+**Hypertension (`r N$fd1_n$text` visits in the sample), diabetes (`r N$fd2_n$text`) and other soft tissue disorders, ICD-10 code M79 (`r N$fd3_n$text`), are the most frequent diagnoses of the primary care visits.** Chronic conditions of the cardiometabolic group and acute respiratory infection lead the list (@fig-fktp-dx, @tbl-fktp-dx). The table excludes the `r N$fd_empty$text` primary care claims of the cohort without a diagnosis code.
+
+```{r}
+#| label: fig-fktp-dx
+#| fig-cap: "**Hypertension and diabetes lead the diagnoses of primary care visits.** The 15 most frequent three-character diagnoses of primary care visits of patients aged 45 years or more, weighted visits. Companion: @tbl-fktp-dx. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5.4
+f_fktp_dx()
+```
+
+```{r}
+#| label: tbl-fktp-dx
+#| tbl-cap: "The 15 most frequent diagnoses of primary care visits"
+t_fktp_dx()
+```
+
+*Note.* Unit: visits of patients aged 45 years or more. The primary care diagnosis is the first diagnosis code of the claim. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+**Hospital outpatient visits grew `r N$v_out_fold$text`-fold from 2015 to 2024 and primary care visits grew `r N$v_fktp_fold$text`-fold, while inpatient episodes grew `r N$v_inp_fold$text`-fold.** Weighted hospital outpatient visits by patients aged 45 years or more rose from `r N$v_out15$text` million to `r N$v_out24$text` million, and primary care visits rose from `r N$v_fktp15$text` million to `r N$v_fktp24$text` million. Inpatient episodes rose from `r N$v_inp15$text` million to `r N$v_inp24$text` million (@fig-util-year). Primary care visit counts start low in 2015 and 2016. The claims cannot say whether primary care use or recording was lower in 2015 and 2016.
+
+```{r}
+#| label: fig-util-year
+#| fig-cap: "**Primary care visits and hospital outpatient visits grew far faster than admissions.** Weighted visits and inpatient episodes of patients aged 45 years or more by service level and year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5
+f_util_year()
+```
+
+### Referral and registration {#sec-rq2-referral}
+
+**The referral number from primary care is recorded on `r N$rr19$text` of the hospital claims of the elderly in 2019 and on `r N$rr24$text` in 2024. The share of referrals that start in primary care is therefore a lower bound.** The recorded share is `r N$rr15$text` in 2015, `r N$rr17$text` in 2017 and `r N$rr18$text` in 2018 (@tbl-referral-year). Of the inpatient claims of the elderly with a recorded referrer, `r N$rt_hosp$text` came from another hospital, `r N$rt_pusk$text` from a *Puskesmas*, `r N$rt_gp$text` from a general practitioner and `r N$rt_clin$text` from a primary clinic (@tbl-referrer). The large hospital referral share may include inter-hospital transfers and alone provides insufficient evidence of gatekeeping failure. The claims cannot separate transfers from other referrals.
+
+```{r}
+#| label: tbl-referral-year
+#| tbl-cap: "Hospital claims of the elderly with a referral number from primary care, by year"
+t_referral_year()
+```
+
+*Note.* Unit: hospital outpatient and inpatient claims of patients aged 60 years or more, sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Type of referrer of the inpatient claims of the elderly"
+t_referrer()
+```
+
+*Note.* Unit: inpatient claims of patients aged 60 years or more with a recorded referrer, sample. The table shows the eight largest types. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Most inpatient care of the elderly stays within the district: `r N$rg_same$text` of the `r N$rg_n$text` inpatient claims with a recorded geography were within the district or city of residence, `r N$rg_cross$text` crossed a district boundary within the province and `r N$rg_prov$text` crossed a provincial boundary** (@tbl-referral-geo). The registered primary care facility is in the province of residence for `r N$mf_prov$text` of the `r N$mf_n$text` members of the published table and in the district of residence for `r N$mf_kab$text` (@tbl-member-faskes).
+
+```{r}
+#| label: tbl-referral-geo
+#| tbl-cap: "Referral geography of the inpatient care of the elderly"
+t_referral_geo()
+```
+
+*Note.* Unit: inpatient claims of patients aged 60 years or more with known province and district for both member and hospital, sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-member-faskes
+#| tbl-cap: "Residence and registered primary care facility of the elderly members"
+t_member_faskes()
+```
+
+*Note.* Unit: members. The table uses published values because the member population could not be reconstructed from the member file. *Source:* BPJS Kesehatan Sample Data, regular sample.
+
+## RQ3: How long do older people stay in hospital, and which diagnoses bring them there? {#sec-results-rq3}
+
+**The median inpatient stay is `r N$los_med2$text` days for patients aged 60 to 69 years and `r N$los_med4$text` days for patients aged 80 years or more. For patients aged 60 to 69 years, the interquartile range is `r N$los_q1$text` to `r N$los_q3$text` days.** The mean stay is `r N$los_mean2$text` days for patients aged 60 to 69 years and `r N$los_mean4$text` days for patients aged 80 years or more. The mean covers `r N$los_n$text` inpatient episodes of patients aged 45 years or more (@fig-los-band). Inpatient stays lengthen only slightly with age. The claims do not record the reason for a longer stay.
+
+```{r}
+#| label: fig-los-band
+#| fig-cap: "**The length of stay changes little with age.** Median length of the inpatient stay by age group, with the interquartile range as the whiskers. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_los_band()
+```
+
+**The inpatient episodes of the elderly are mostly mild: `r N$sev_mild$text` carry the code of mild severity, `r N$sev_mod$text` moderate and `r N$sev_sev$text` severe.** Severity comes from the level coded on the claim (@tbl-severity). Heart failure (`r N$id1_n$text` episodes in the sample), dyspnoea (`r N$id2_n$text`) and dyspepsia (`r N$id3_n$text`) are the most frequent principal diagnoses of the admissions (@tbl-inp-dx). The most frequent diagnoses of hospital outpatient visits are chronic kidney disease (`r N$od1_n$text` visits), diabetes (`r N$od2_n$text`) and heart failure (`r N$od3_n$text`) (@tbl-out-dx).
+
+```{r}
+#| label: tbl-severity
+#| tbl-cap: "Severity of the inpatient episodes of the elderly"
+t_severity()
+```
+
+*Note.* Unit: inpatient episodes of patients aged 60 years or more. Severity codes are 2 for mild, 3 for moderate and 4 for severe. Code 1 labels outpatient care; episodes with another code, fewer than 10, are shown as other. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+```{r}
+#| label: tbl-inp-dx
+#| tbl-cap: "The 15 most frequent principal diagnoses of the inpatient episodes of the elderly"
+t_inp_dx()
+```
+
+*Note.* Unit: inpatient episodes of patients aged 60 years or more. The principal diagnosis is the first non-empty of the admission, primary and secondary diagnosis fields, truncated to three characters. The table excludes administrative contact codes (Z). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+```{r}
+#| label: tbl-out-dx
+#| tbl-cap: "The 15 most frequent diagnoses of the hospital outpatient visits of the elderly"
+t_out_dx()
+```
+
+*Note.* Unit: hospital outpatient visits of patients aged 60 years or more. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+## RQ4: Which geriatric syndromes reach the claims, and what follows an admission? {#sec-results-rq4}
+
+### Geriatric syndromes {#sec-rq4-geri}
+
+**The geriatric syndromes that carry a clear diagnostic code reach the claims, and the syndromes that depend on a clinical assessment hardly appear.** Among the `r N$n_el$text` elderly patients in the sample, cataract is recorded for `r N$g_cat$text`, acute stroke for `r N$g_astroke$text`, pneumonia for `r N$g_pneu$text`, urinary tract disease for `r N$g_uti$text`, stroke sequelae for `r N$g_sseq$text`, fragility fracture for `r N$g_frac$text` and hip fracture for `r N$g_hip$text` (@fig-geri). Dementia is recorded for `r N$g_dem$text`, frailty for `r N$g_frail$text`, pressure ulcer for `r N$g_pu$text`, urinary incontinence for `r N$g_incont$text` and delirium for `r N$g_delir$text`. The dementia figure is far below the age-standardised prevalence of `r N$ext_prince_lo$text` to `r N$ext_prince_hi$text` estimated for people aged 60 years or more in most world regions [@prince2013], so the claims record only a small part of the cases. Clinicians assess frailty as a state of vulnerability [@clegg2013]. A diagnostic code seldom captures frailty. One alternative is a score built from many codes in routine hospital data [@gilbert2018].
+
+```{r}
+#| label: fig-geri
+#| fig-cap: "**Cataract, acute stroke and pneumonia are the most frequent geriatric conditions in the claims, and dementia and frailty are recorded rarely.** Share of the elderly patients with a claim for the condition, with the weighted number of patients in brackets. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6
+f_geri()
+```
+
+**Most recorded syndromes rise with age, and the rise is steepest for frailty, hip fracture and dementia.** Frailty is recorded for `r N$gb_frail1$text` of the pre-elderly patients and `r N$gb_frail4$text` of the oldest-old patients, hip fracture for `r N$gb_hip1$text` and `r N$gb_hip4$text`, and dementia for `r N$gb_dem1$text` and `r N$gb_dem4$text` (@fig-geri-band). Cataract and acute stroke are recorded most often in the group aged 70 to 79 years (`r N$gb_cat3$text` and `r N$gb_ast3$text`) and less often in the group aged 80 years or more (`r N$gb_cat4$text` and `r N$gb_ast4$text`). Pneumonia rises from `r N$gb_pneu1$text` to `r N$gb_pneu4$text` and pressure ulcer reaches `r N$gb_pu4$text` in the oldest group. Shares use patients with diagnosis information as the denominator. Shares in the oldest group may be lower for reasons the claims cannot separate, including survival of the less ill or fewer recorded codes.
+
+```{r}
+#| label: fig-geri-band
+#| fig-cap: "**Most syndromes are recorded more often with age, and the relative rise is largest for frailty, hip fracture and dementia.** Share of the patients with a claim for the syndrome by age group, for the syndromes with a prevalence of 1% or more in at least one group, sample. Companion: the file of the figure in the folder of outputs. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.6
+f_geri_band()
+```
+
+### Admissions that primary care could prevent {#sec-rq4-acsc}
+
+**Of the `r N$acsc_adm$text` inpatient episodes of the elderly in the sample, `r N$acsc_pct$text` concern one of ten conditions whose admission primary care can often prevent.** Diabetes (`r N$acsc_dm$text` episodes), heart failure (`r N$acsc_chf$text`) and hypertension (`r N$acsc_htn$text`) make up `r N$acsc_top3$text` of the episodes (@fig-acsc). The classification of conditions varies between studies [@purdy2009]. A 2023 study of the same data source found `r N$ext_solikha$text` potentially preventable hospitalisations per 10,000 enrolees of all ages, with higher rates in older age groups [@solikha2026]. The figures use different definitions and denominators, so the paper does not compare the figures.
+
+```{r}
+#| label: fig-acsc
+#| fig-cap: "**Diabetes, heart failure and hypertension account for most admissions for conditions that primary care could prevent.** Inpatient episodes of patients aged 60 years or more by condition, sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.8
+f_acsc()
+```
+
+### Readmission, mortality and the end of life {#sec-rq4-outcomes}
+
+**Of the discharges of elderly patients, `r N$rd30$text` are followed by another inpatient episode within 30 days and `r N$rd90$text` within 90 days.** The sample includes `r N$rd_n$text` discharges of patients aged 60 years or more (@tbl-outcomes). A study of Medicare claims reported readmission within 30 days for `r N$ext_jencks30$text` of discharges and within 90 days for `r N$ext_jencks90$text` [@jencks2009]. Definitions and populations differ. In the JKN analysis, readmission means a return to any inpatient episode recorded in the sample. The comparison indicates the order of magnitude only.
+
+Of the elderly patients, `r N$mort_n$text` (`r N$mort_pct$text`) have a recorded year of death. The recorded deaths may be a lower bound, because the year of death may be recorded for only some members. In the year of death, patients averaged `r N$eol_adm$text` inpatient episodes and a verified hospital cost of IDR `r N$eol_cost$text` million. Among elderly patients in the sample, `r N$mm2_el$text` had two or more chronic conditions and `r N$mm3_el$text` had three or more. The condition count serves as a proxy for the burden of medicines because claims carry no record of dispensed medicines.
+
+```{r}
+#| label: tbl-outcomes
+#| tbl-cap: "Readmission, mortality and the end of life of the elderly patients"
+t_outcomes()
+```
+
+*Note.* Units vary by row. The table counts readmission per discharge and the other outcomes per patient. The year of death (PSTV18) and the in-hospital death (FKL14) may record only part of all deaths. The data contain no record of medicines dispensed, so the number of chronic conditions serves as a proxy for polypharmacy. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ5: How many chronic conditions do older patients carry, and which conditions occur together? {#sec-results-rq5}
+
+**In the weighted distribution, `r N$mm_ge2$text` of the elderly patients carry two or more recorded chronic conditions, and `r N$mm_ge3$text` carry three or more.** Of the patients, `r N$mm0$text` carry no recorded condition, `r N$mm1$text` carry one, `r N$mm2c$text` carry two, `r N$mm3c$text` carry three and `r N$mm4c$text` carry four or more (@fig-mm-dist). In the sample, the share with two or more conditions is `r N$mm2_el$text`. The sample and weighted shares differ because patient weights vary between groups. Multimorbidity predominates at older ages in other settings too: a Scottish study of `r N$ext_barnett_n$text` million people found multimorbidity in `r N$ext_barnett$text` of all patients and in most patients aged 65 years or more [@barnett2012].
+
+```{r}
+#| label: fig-mm-dist
+#| fig-cap: "**Nearly a third of the elderly patients carry two or more recorded chronic conditions.** Weighted share of the elderly patients by the number of recorded chronic conditions, out of 14. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.4
+f_mm_dist()
+```
+
+**The share with two or more conditions rises from `r N$mmb1$text` in the pre-elderly group to `r N$mmb3$text` in the group aged 70 to 79 years, and falls to `r N$mmb4$text` in the oldest group.** The mean number of conditions is `r N$mmn1$text` in the pre-elderly group, `r N$mmn3$text` in the group aged 70 to 79 years and `r N$mmn4$text` in the oldest group (@tbl-mm-band). The fall in the oldest group may reflect fewer recorded codes for patients with the most advanced illness or survival of the less ill. The claims cannot separate the two explanations.
+
+```{r}
+#| label: tbl-mm-band
+#| tbl-cap: "Multimorbidity by age group"
+t_mm_band()
+```
+
+*Note.* Unit: unique patients, sample. The count covers recorded conditions among the 14 tracked. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Hypertension is recorded for `r N$c_ht$text` of the elderly patients and diabetes for `r N$c_dm$text`, followed by chronic respiratory disease (`r N$c_copd$text`), osteoarthritis (`r N$c_oa$text`), stroke (`r N$c_stroke$text`), ischaemic heart disease (`r N$c_ihd$text`) and heart failure (`r N$c_hf$text`).** Anaemia is recorded for `r N$c_anemia$text`, chronic kidney disease for `r N$c_ckd$text` and cancer for `r N$c_cancer$text`, while dementia (`r N$c_dem$text`) and depression (`r N$c_dep$text`) are recorded rarely (@fig-chronic). The sample shares measure served prevalence and cannot establish community prevalence.
+
+```{r}
+#| label: fig-chronic
+#| fig-cap: "**Hypertension and diabetes are the most frequently recorded chronic conditions of the elderly patients.** Share of the elderly patients with at least one claim for the condition in a primary or secondary diagnosis, primary care and hospital, sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.6
+f_chronic()
+```
+
+**Hypertension together with diabetes is the most frequent pair, recorded for `r N$dy1_n$text` patients in the sample, followed by hypertension with osteoarthritis (`r N$dy2_n$text`) and hypertension with ischaemic heart disease (`r N$dy3_n$text`).** Eight of the twelve most frequent pairs combine hypertension or heart disease with another cardiometabolic condition (@tbl-dyads, @fig-pairs). Dementia and depression appear in none of the twelve most frequent pairs. The absence agrees with the infrequent recording of geriatric syndromes (@sec-rq4-geri).
+
+```{r}
+#| label: tbl-dyads
+#| tbl-cap: "The 12 most frequent pairs of chronic conditions among the elderly patients"
+t_dyads()
+```
+
+*Note.* Unit: unique elderly patients with both conditions. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+```{r}
+#| label: fig-pairs
+#| fig-cap: "**Hypertension is part of most of the frequent pairs of conditions.** Weighted elderly patients with both conditions, the 15 most frequent pairs. Companion: @tbl-dyads. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5.6
+f_pairs()
+```
+
+## RQ6: What does JKN pay for the hospital care of older people? {#sec-results-rq6}
+
+**The verified hospital spending for patients aged 60 years or more rose from IDR `r N$cost15$text` trillion in 2015 to IDR `r N$cost24$text` trillion in 2024, `r N$cost_fold$text` times as much in nominal rupiah.** The ten-year total is IDR `r N$cost_sum$text` trillion (@fig-cost-year). In the sample, claims with a verified amount grew from `r N$claims15$text` to `r N$claims24$text`, or `r N$claims_fold$text` times the initial count. The rise therefore follows the number of claims and not the price of a claim. The mean verified amount of a claim fell from IDR `r N$mean15$text` million in 2015 to IDR `r N$mean24$text` million in 2024. The claims cannot show whether the lower mean verified amount reflects more low-amount claims or lower prices. Spending fell by `r N$cost_dip20$text` from 2019 to 2020 and rose by `r N$cost_jump23$text` from IDR `r N$cost22$text` trillion in 2022 to IDR `r N$cost23$text` trillion in 2023.
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: "**Verified hospital spending for the elderly rose steeply in ten years, with a fall in 2020.** Verified amount (FKL48) of the hospital claims of patients aged 60 years or more, trillion rupiah, weighted national projection. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah."
+#| fig-width: 8
+#| fig-height: 4.8
+f_cost_year()
+```
+
+**The verified cost per patient is highest in the groups aged 60 to 79 years: IDR `r N$cp2$text` million for the group aged 60 to 69 years and IDR `r N$cp3$text` million for the group aged 70 to 79 years, against IDR `r N$cp1$text` million in the pre-elderly group and IDR `r N$cp4$text` million in the oldest group.** The cost per patient covers all years for each patient. The table total for the elderly, IDR `r N$cp_tot_el$text` trillion, is `r N$cost_gap$text` higher than the sum of the annual totals, because the table weights each patient once and the annual totals weight each claim (@tbl-cost-band). The ten-year spending figure therefore uses the sum of the annual totals, IDR `r N$cost_sum$text` trillion.
+
+```{r}
+#| label: tbl-cost-band
+#| tbl-cap: "Verified hospital cost per patient by age group"
+t_cost_band()
+```
+
+*Note.* Unit: unique patients. The verified amount (FKL48) is each patient’s total over all years multiplied by the patient’s weight. The mean excludes patients with no verified amount above zero. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah.
+
+**A few services take a large share of the verified amount: dialysis cost IDR `r N$cb3_cost$text` trillion over `r N$cb3_n$text` claims in the sample, and cataract surgery cost IDR `r N$cb12_cost$text` trillion over `r N$cb12_n$text` claims at a mean of IDR `r N$cb12_mean$text` million a claim.** The group of minor chronic diseases has the most claims (`r N$cb1_n$text`) and the largest amount (IDR `r N$cb1_cost$text` trillion) (@tbl-cbg). One group appears only as a number.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The 12 INA-CBG groups with the most hospital claims of the elderly"
+t_cbg()
+```
+
+*Note.* Unit: hospital claims of patients aged 60 years or more. The count includes all claims. The amount and mean use only claims with a verified amount above zero. The group names are the official names of the INA-CBG groups. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah.
+
+**Spending is concentrated: the top 1% of the elderly patients by cost carry `r N$par1$text` of the verified spending, the top 10% carry `r N$par10$text` and the top 20% carry `r N$par20$text`.** A review of studies of high-cost patients reported that the top 10%, 5% and 1% of patients carry `r N$ext_wammes10$text`, `r N$ext_wammes5$text` and `r N$ext_wammes1$text` of costs in a year [@wammes2018]. The review uses annual costs, whereas the JKN analysis uses costs over ten years, so the shares differ in definition (@tbl-pareto).
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Concentration of the verified hospital spending among the elderly patients"
+t_pareto()
+```
+
+*Note.* Unit: unique elderly patients with a verified amount above zero, weighted. The ranking uses each patient’s total verified amount over the ten years. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah.
+
+**The mean verified cost per patient rises with the number of recorded chronic conditions.** The mean is IDR `r N$cm0$text` million for patients with none and IDR `r N$cm4$text` million for patients with four or more, `r N$cm_ratio$text` times as much. Each additional condition goes with about IDR `r N$g3slope$text` million more in cost per patient in a linear fit, and the share ever admitted rises from `r N$cm_inp0$text` to `r N$cm_inp4$text` (@fig-cost-mm, @tbl-cost-mm). Similarly, a study of older adults in Singapore found greater use of health care and social care resources among people with multimorbidity [@picco2016]. The association is not a cause, because a patient with more conditions also has more years and more claims in which a code can be recorded.
+
+```{r}
+#| label: fig-cost-mm
+#| fig-cap: "**The verified cost per patient rises steeply with the number of chronic conditions.** Mean verified hospital cost per elderly patient by number of recorded chronic conditions, weighted. Companion: @tbl-cost-mm. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah."
+#| fig-width: 8
+#| fig-height: 4.4
+f_cost_mm()
+```
+
+```{r}
+#| label: tbl-cost-mm
+#| tbl-cap: "Mean verified hospital cost per elderly patient by number of chronic conditions"
+t_cost_mm()
+```
+
+*Note.* Unit: unique elderly patients with a verified amount above zero, sample counts; the cost is weighted. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah.
+
+## RQ7: Does service use differ between provinces and membership segments? {#sec-results-rq7}
+
+### Provinces {#sec-rq7-provinces}
+
+**The served rate, the number of elderly patients over ten years per 1,000 elderly members, ranges from `r N$sr_papua$text` in Papua to `r N$sr_yog$text` in the Special Region of Yogyakarta, a gap of `r N$sr_ratio$text` times.** Bali (`r N$sr_bali$text`) and DKI Jakarta (`r N$sr_dki$text`) follow Yogyakarta, and Central Java (`r N$sr_jateng$text`) has a higher rate than West Java (`r N$sr_jabar$text`). The median rate across `r N$sr_nprov$text` provinces is `r N$sr_median$text`, and `r N$sr_above500$text` provinces have a rate of 500 or more (@fig-served-prov, @fig-map). The rate is cumulative, so a rate of 500 means about half of the elderly members had a claim at some point during the ten years.
+
+```{r}
+#| label: fig-served-prov
+#| fig-cap: "**The served rate is highest on Java and Bali and lowest in the east.** Elderly patients, weighted, per 1,000 elderly members of the province in the latest snapshot, the 20 provinces with the highest rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 6
+f_served_prov()
+```
+
+```{r}
+#| label: fig-map
+#| fig-cap: "**Papua and Papua Barat have the lowest served rates on the map.** Elderly patients, weighted, per 1,000 elderly members of the province; members with no province recorded are left out. Companion: @fig-served-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+f_map()
+```
+
+**The lowest served rates are in Papua (`r N$sr_papua$text`), Papua Barat (`r N$sr_pbarat$text`), Maluku (`r N$sr_maluku$text`) and Central Kalimantan (`r N$sr_kalteng$text`), the four provinces with a rate below 400, and East Nusa Tenggara follows with `r N$sr_ntt$text`.** The members with no province recorded show a rate of `r N$sr_unk$text`, and the row is not a province but holds `r N$sr_unk_w$text` million members whose claims carry no province (@fig-deserts, @tbl-deserts). The low rates in the east agree with the lower access to services in eastern Indonesia reported in the description of the sample data [@fatimah2025]. The claims cannot separate lower use from lower claim recording.
+
+```{r}
+#| label: fig-deserts
+#| fig-cap: "**The lowest served rates are in Papua, Papua Barat and Maluku, and the members with no province recorded also show a low rate.** Elderly patients, weighted, per 1,000 elderly members; the row Unknown holds members with no province recorded. Companion: @tbl-deserts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.6
+f_deserts()
+```
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "The 12 provinces with the lowest served rate among the elderly"
+t_deserts()
+```
+
+*Note.* Unit: unique patients aged 60 years or more per 1,000 elderly members of the province, weighted. The Unknown row groups members with no province recorded separately. The ratio compares each row with the province with the highest rate. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+### Membership segments {#sec-rq7-segments}
+
+**The served rate differs by membership segment: `r N$eq_pbpu$text` per 1,000 members in the self-paying informal segment, `r N$eq_apbn$text` in the nationally subsidised segment, `r N$eq_nw$text` among non-workers, `r N$eq_apbd$text` in the regionally subsidised segment and `r N$eq_ppu$text` in the salaried segment.** The rates do not follow the socioeconomic position rank: the salaried segment has the lowest rate and the self-paying segment the highest (@tbl-equity-seg). Service use differs more among patients in care. The mean number of visits is `r N$ev_apbn$text` for nationally subsidised patients and `r N$ev_apbd$text` for regionally subsidised patients, against `r N$ev_pbpu$text` for the self-paying, `r N$ev_nw$text` for non-workers and `r N$ev_ppu$text` for the salaried. The share ever admitted is `r N$ei_apbn$text` and `r N$ei_apbd$text` in the two subsidised segments, versus `r N$ei_ppu$text` to `r N$ei_nw$text` in the other three. Mean verified cost per patient is IDR `r N$ec_apbn$text` million and IDR `r N$ec_apbd$text` million in the two subsidised segments, against IDR `r N$ec_ppu$text` to `r N$ec_nw$text` million in the other three.
+
+```{r}
+#| label: tbl-equity-seg
+#| tbl-cap: "Use and cost of the elderly patients by membership segment"
+t_equity_seg()
+```
+
+*Note.* Unit: unique patients aged 60 years or more. Patients per 1,000 members uses weighted patients divided by weighted elderly members in each segment. The share ever admitted and mean counts of visits and conditions use sample values. Mean cost is weighted. PBI denotes subsidised segments. Other segments are non-PBI. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15; nominal rupiah.
+
+**Non-PBI patients show `r N$icl_vis$text` times the visits, `r N$icl_inp$text` times the share ever admitted and `r N$icl_cost$text` times the verified cost of PBI patients.** The inverse care law ratio compares all non-PBI segments with the two PBI segments. The comparison of the self-paying segment with the mean of the PBI segments gives `r N$icl_vis_pbpu$text`, `r N$icl_inp_pbpu$text` and `r N$icl_cost_pbpu$text` (@tbl-icl). The Concentration Index for the share ever admitted is `r N$ci_inp$text`, placing admissions slightly toward the higher segments of the rank. Mean visits and mean cost exceed 1, so the index is invalid for both outcomes (@tbl-ci). The segment is a proxy for position and the rank is not a wealth rank, so the ratio is the main measure and the index is secondary [@hart1971; @wagstaff1991].
+
+```{r}
+#| label: tbl-ci
+#| tbl-cap: "Concentration Index of use by membership segment, locked method"
+t_ci()
+```
+
+*Note.* Unit: index between -1 and 1, with the membership segment as the proxy for socioeconomic position (PBI APBN, PBI APBD, PBPU, PPU, non-worker); not a wealth index. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+```{r}
+#| label: tbl-icl
+#| tbl-cap: "Inverse care law ratio of the elderly patients by outcome"
+t_icl()
+```
+
+*Note.* Unit: ratio of the mean outcome of non-PBI patients to the mean outcome of PBI patients. The second column compares the self-paying segment with the mean of the two PBI segments. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+**The share ever admitted differs by segment from `r N$ses_lo$text` to `r N$ses_hi$text` in the weighted patients, and the gradient is weak: the chi-square statistic is `r N$chi$text` and the Cramer V is `r N$cramer$text`.** The weighted share differs from the sample share in @tbl-equity-seg because patient weights differ between segments (@fig-ses, @tbl-ses). The chi-square test uses the unweighted sample, and the large sample makes the statistic large. Cramer V therefore indicates the strength of the association.
+
+```{r}
+#| label: fig-ses
+#| fig-cap: "**The share ever admitted differs by membership segment.** Weighted share of the elderly patients with at least one inpatient stay, by segment. Companion: @tbl-ses. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.2
+f_ses()
+```
+
+```{r}
+#| label: tbl-ses
+#| tbl-cap: "Share of the elderly patients ever admitted by membership segment"
+t_ses()
+```
+
+*Note.* Unit: unique patients aged 60 years or more. The share is weighted, and the count uses the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.
+
+**The elderly patients differ from the elderly members in a few groups only: the oldest group (index `r N$ri_old$text`) and Maluku and Papua (`r N$ri_mp$text`) appear least often among the patients.** The index of most other groups lies between 0.8 and 1.2 (@tbl-repr).
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Representation index of the elderly patients against all elderly members"
+t_repr()
+```
+
+*Note.* Unit: elderly patients and elderly members. An index above 1 indicates over-representation among patients, and below 1 indicates under-representation. The table shows the 14 values furthest from 1. Patient and member age groups refer to different dates. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, weighted by PSTV15.

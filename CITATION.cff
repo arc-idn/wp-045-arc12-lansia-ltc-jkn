@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Older People in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/45/"
+repository-code: "https://github.com/arc-idn/wp-045-arc12-lansia-ltc-jkn"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Aging Chronic Disease"
+abstract: "Populations are ageing worldwide, and Indonesia must plan health services for a growing number of older people (Beard et al., 2016). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), covers most of the Indonesian population (Agustina et al., 2019; Mboi et al., 2018). Little is known from JKN claims about how many people aged 60 years or more the scheme serves, through which door older people enter, or which geriatric syndromes and chronic conditions the claims record. Little is known about how much hospital care concerns conditions that primary care can often prevent, care costs, or equality of service between provinces and membership segments. The analysis described older people’s claims from 2015 to 2024. The seven research questions covered the size, trend and profile of the served population, the pathway of care, hospital care, geriatric syndromes and outcomes, multimorbidity, cost and equality."
+keywords:
+  - "JKN Services"
+  - "older people"
+  - "long-term care"
+  - "geriatrics"
+  - "JKN"
+  - "utilisation"
+preferred-citation:
+  type: report
+  title: "Older People in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Aging Chronic Disease"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "45"
+  volume: 1
+  issue: "3"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/45/"
+  license: CC-BY-4.0

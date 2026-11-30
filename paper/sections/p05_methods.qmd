@@ -1,0 +1,48 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators
+
+**Every figure identifies the measure as a weighted national projection or a sample count or share.** A weighted figure multiplies each patient by the member's weight (*PSTV15*) to project the sample to all JKN members. Each patient has one weight, the largest on the patient's claims. Each patient-year uses the largest weight on claims for the year. Shares of patients with a condition, first contacts and referral claims are sample shares unless labelled weighted in the caption. The age and sex profile (@tbl-characteristics), coverage by level of care (@tbl-coverage), distribution of severity (@tbl-severity), distribution of chronic condition counts (@fig-mm-dist) and concentration of spending (@tbl-pareto) are weighted. Patient weights differ between provinces, so a sample share differs from the corresponding share in the weighted projection.
+
+## Outcomes
+
+**The outcomes follow the seven questions and describe levels, trends and distributions, not causes.** Question 1 counts patients served annually and compares profiles for patients and all elderly members. Question 2 describes the entry point at first contact, primary and hospital care use, the referral number and referral geography. Question 3 describes length of stay, severity and hospital care diagnoses. Question 4 covers served prevalence of geriatric syndromes, the share of admissions for ambulatory care sensitive conditions, readmission, the recorded year of death and care in the year of death. Question 5 describes chronic condition counts and pairs of conditions. Question 6 examines verified hospital spending, spending per patient and spending concentration. Question 7 examines the served rate by province and membership segment.
+
+## Cost
+
+**Cost is the verified amount of the hospital claim, meaning the amount BPJS Kesehatan verified and paid rather than the amount claimed by the hospital.** The analysis sums the verified amount (FKL48) only for hospital claims with a verified amount above zero. Claims with a zero or missing verified amount are excluded from cost. Primary care claims carry no amount because primary care facilities receive a capitation payment. Amounts are in nominal rupiah, and the analysis uses no price index. Annual spending multiplies each claim by the member's weight. Spending per patient multiplies the patient's total verified amount over all years by the patient's weight, so the age-group table total differs from the sum of annual totals (@sec-results-rq6).
+
+## Equity measures
+
+**The served rate, the representation index, the inverse care law ratio and the Concentration Index describe equality. The membership segment is the only proxy for socioeconomic position.** Claims record no household wealth. The fixed rank from lowest to highest position runs from nationally subsidised (PBI APBN) through regionally subsidised (PBI APBD), self-paying informal (PBPU) and salaried (PPU) to non-worker (*bukan pekerja*). The *representation index* divides a group's share among elderly patients by the group's share among all elderly members. An index below 1 indicates a smaller share among elderly patients than among all elderly members. The *inverse care law ratio* divides the mean outcome of all non-PBI segments by the mean outcome of the two PBI segments [@hart1971]. The *Concentration Index* follows the Kakwani form for grouped data [@wagstaff1991]. The paper reports the index only for outcomes that are proportions because the index is not valid for a mean above 1. The chi-square test and Cramer V for the share ever admitted use the unweighted sample.
+
+## Inference and assumptions {#sec-methods-assumptions}
+
+**The analysis is descriptive and reports no confidence interval or p-value for the national projections. Every assumption is stated in @tbl-assumptions.** The weights project the sample to all members, and the analysis computes no design-based variance. The analysis uses the pre-elderly group as a comparator and has no control group.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis and the consequence of each assumption"
+tab(data.frame(
+  Assumption = c("Case definition", "Principal diagnosis", "Weights", "Age", "Cost", "Membership segment", "First contact", "Mortality"),
+  Choice = c(
+    "A condition is present when its code starts a diagnosis entry in one of five hospital fields or two primary care fields.",
+    "The first non-empty of the admission, primary and two secondary diagnosis fields, cut to three characters.",
+    "A patient carries the largest weight on the claims of the patient; a member carries the weight of the member row.",
+    "Service year minus birth year, with the birth date of the latest member row; a patient belongs to the age group of the latest claim.",
+    "The verified amount of the hospital claims with an amount above zero, in nominal rupiah.",
+    "The rank of the segments is fixed in advance and does not measure household wealth.",
+    "The claim with the smallest claim number when several claims share the first date.",
+    "The recorded year of death and death in hospital only."),
+  Consequence = c(
+    "Conditions that are not coded, such as frailty or mild sensory loss, are undercounted.",
+    "Reading the primary diagnosis fields as well as the admission diagnosis raises the recorded conditions in 2015 and 2016.",
+    "Shares in the sample and shares weighted differ and are labelled.",
+    "The patient-level measures of an elderly patient include the claims made before the age of 60 years.",
+    "Differences between years include price changes.",
+    "The Concentration Index is a proxy and the inverse care law ratio is the main measure.",
+    "A small number of patients change group or class with another rule.",
+    "Crude mortality is a lower bound."), check.names = FALSE))
+```
+
+*Note.* *Source:* this study.

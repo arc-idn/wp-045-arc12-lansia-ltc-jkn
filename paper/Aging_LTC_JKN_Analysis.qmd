@@ -1,0 +1,110 @@
+---
+title: "Older People in Indonesia's National Health Insurance, 2015-2024"
+subtitle: "Who is served, how older people enter and use care, which conditions and costs the claims record, and whether service is equal"
+author: "ARC Research Center, Aging Chronic Disease"
+date: "2026-11-28"
+date-format: "D MMMM YYYY"
+pagetitle: "Older people and long-term care under JKN | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Older people and long-term care in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open AGE-A-01.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/Aging_LTC_JKN_Analysis.qmd, and press Render (or run quarto render Aging_LTC_JKN_Analysis.qmd in the analysis
+     folder). Output: analysis/Aging_LTC_JKN_Analysis.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of
+     them to analysis/outputs/aging_ltc_jkn_report_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render reads the raw sample files of the Dataverse in place (read only, through ONE variable, ARC_DATAVERSE; default
+     $ARC_DATAVERSE), cleans them and computes every table itself: no database and no password. It takes about 15 minutes
+     and up to 20 GB of memory.
+
+FLOW
+  Dataverse: 3. Facility Based/Data Sampel BPJS/Nesting/Reguler   member file, hospital (FKRTL) file, seven primary care (FKTP) partitions
+  R/00_extract.R   read the files, keep the columns used (no decisions)
+  R/01_clean.R     cohort, case definitions and the patient table; every decision that shapes a number is at the top of the file
+  R/02_tables.R    every table of the analysis as list A
+  R/04_setup.R     packages, options, ARC style (R/arc_style.R)
+  R/05_objects.R   builds list A and the patient table from the raw files, English labels
+  R/06_house.R     palette and helpers of the exhibits
+  R/07_text_helpers.R, R/08_numbers.R   number register of the text, derived objects (equity block, stable subcohort, old values)
+  R/09_figures.R, R/10_exhibit_tables.R   every figure and every table
+  R/arc_equity.R, R/arc_map.R   equity method and province map, copies of the shared helpers (boundaries in geo/)
+  sections/*.qmd   the chapters of the paper
+  references.bib, R/apa.csl   the sources and their style
+  data/            lookups (icd10_3char.csv, lookup_province.csv), frozen/mf_geo.csv and frozen/edition_2026-11-08/ (tables of the earlier edition)
+  outputs/         everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads the raw sample files through R/00_extract.R and data/; writes outputs/.
+stopifnot(file.exists("Aging_LTC_JKN_Analysis.qmd"))
+dv <- Sys.getenv("ARC_DATAVERSE", "data/dataverse")
+if (!nzchar(Sys.getenv("AGE_DEV", "")) && !dir.exists(dv)) stop("ARC Dataverse not found at ", dv, ": set ARC_DATAVERSE (see README.md).")
+source(file.path("R", "04_setup.R"))          # step 4: packages, options, ARC style
+source(file.path("R", "05_objects.R"))        # step 5: list A and the patient table from the raw files, English labels
+source(file.path("R", "06_house.R"))          # step 6: centre palette, chart theme, helpers of the exhibits
+source(file.path("R", "07_text_helpers.R"))   # step 7: number register, table helper, run information
+source(file.path("R", "08_numbers.R"))        # step 8: derived objects and every number quoted in the text, registered once
+source(file.path("R", "09_figures.R"))        # step 9: figures
+source(file.path("R", "10_exhibit_tables.R")) # step 10: tables
+source(file.path("R", "11_export_workbook.R"))# step 11: companion workbooks
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 8, 28 November 2026.**
+
+**Author and analysis:** ARC Research Center, Aging Chronic Disease.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Populations are ageing worldwide, and Indonesia must plan health services for a growing number of older people [@beard2016]. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), covers most of the Indonesian population [@agustina2019; @mboi2018]. Little is known from JKN claims about how many people aged 60 years or more the scheme serves, through which door older people enter, or which geriatric syndromes and chronic conditions the claims record. Little is known about how much hospital care concerns conditions that primary care can often prevent, care costs, or equality of service between provinces and membership segments. The analysis described older people's claims from 2015 to 2024. The seven research questions covered the size, trend and profile of the served population, the pathway of care, hospital care, geriatric syndromes and outcomes, multimorbidity, cost and equality.
+
+**Methods.** The analysis used the regular sample of the BPJS Kesehatan Sample Data, covering about one per cent of members and weighted to produce national projections. The cohort comprised `r N$n_cohort$text` patients aged 45 years or more with at least one primary care or hospital claim among `r N$n_member45$text` sampled members. Of the cohort, `r N$n_el$text` patients were aged 60 years or more. The analysis described patients served each year, the entry point at first contact, use of primary and hospital care, hospital length of stay and severity, geriatric syndromes, and 14 chronic conditions recorded in claim diagnosis fields. The analysis also described admissions for ten conditions that primary care can often prevent, readmission, verified hospital spending, and the served rate by province and membership segment using the representation index, inverse care law ratio and Concentration Index. The descriptive analysis compares the exhibits with six hypotheses stated in the framework.
+
+**Findings.** In the national projection, JKN served `r N$el24$text` million patients aged 60 years or more in 2024, `r N$el_fold$text` times the `r N$el15$text` million served in 2015. The number served fell by `r N$dip20$text` in 2020 compared with 2019. Of the elderly patients, `r N$e_fktp$text` entered through primary care. The share admitted directly rose from `r N$eb2_inp$text` among patients aged 60 to 69 years to `r N$eb4_inp$text` among patients aged 80 years or more. Among geriatric conditions, claims most often recorded cataract (`r N$g_cat$text`), acute stroke (`r N$g_astroke$text`) and pneumonia (`r N$g_pneu$text`), while rarely recording dementia (`r N$g_dem$text`) and frailty (`r N$g_frail$text`). Of the inpatient episodes, `r N$acsc_pct$text` concerned one of ten conditions that primary care can often prevent. In the weighted distribution, `r N$mm_ge2$text` of patients had two or more recorded chronic conditions. Verified hospital spending rose from IDR `r N$cost15$text` trillion in 2015 to IDR `r N$cost24$text` trillion in 2024. The top 10% of patients accounted for `r N$par10$text` of spending, and mean cost per patient was `r N$cm_ratio$text` times as high for patients with four or more recorded conditions as for patients with none. Across provinces, the served rate ranged from `r N$sr_papua$text` to `r N$sr_yog$text` per 1,000 elderly members. Non-PBI patients used `r N$icl_vis$text` times as many visits as PBI patients.
+
+**Interpretation.** **JKN claims show a growing number of elderly patients who enter through primary care, carry several cardiometabolic conditions and cost the scheme a rising amount, while the claims record geriatric syndromes and eastern provinces only thinly.** The served number is a floor under the need for care because older people who never reach a facility or receive care at home are absent. Recorded levels of dementia and frailty are far below community estimates, so the claims reflect facility coding rather than the burden of the syndromes. The claims contain no functional score, so the claims cannot say how much long-term care older people need. The projections are scaled estimates from the sample. Monitoring the served rate by province and membership segment, the share of first contacts through direct admission among patients aged 70 years or more, the share of avoidable admissions and the recording of dementia and frailty would use data already held in the claims.
+
+**Keywords:** older people; long-term care; geriatric syndromes; multimorbidity; national health insurance; claims data; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbooks
+# (outputs/tables_aging_ltc_jkn.xlsx and outputs/aging_ltc_jkn_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

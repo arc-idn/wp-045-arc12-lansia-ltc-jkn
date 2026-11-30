@@ -1,0 +1,50 @@
+## A.4 Code map {#sec-appendix-codemap .unnumbered}
+
+`r run_info()`
+
+The folder holds no raw data of its own. The paper reads the raw sample files of the BPJS Kesehatan Sample Data in place from the ARC Dataverse, read-only, through one variable, and cleans the files and computes every table inside the render. @tbl-code-map lists every script.
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every script of the paper, what it does, what it reads and what it writes.
+tab(data.frame(
+  File = c("Aging_LTC_JKN_Analysis.qmd, sections/p01 to p11", "R/04_setup.R", "R/00_extract.R", "R/01_clean.R", "R/02_tables.R", "R/05_objects.R", "R/06_house.R", "R/arc_equity.R",
+           "R/07_text_helpers.R, R/08_numbers.R", "R/09_figures.R", "R/10_exhibit_tables.R", "R/11_export_workbook.R", "R/arc_map.R", "R/arc_style.R, R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl",
+           "_quarto.yml, R/inline_css.R", "references.bib", "data/icd10_3char.csv, data/lookup_province.csv, data/frozen/"),
+  `What it does` = c(
+    "The paper: runs the steps below in order, draws its exhibits and writes its text",
+    "Checks the packages, sets the options and the ARC style",
+    "Reads the raw member, hospital and primary care files from the Dataverse and keeps the columns used (no decisions)",
+    "Cohort, case definitions and the patient table; every decision that shapes a number is written at the top of the file",
+    "Every table of the analysis as list A, with the cost on the verified amount",
+    "Builds list A and the patient table from the raw files and turns the dashes of the labels into hyphens",
+    "Centre palette, chart theme, number format and the helpers that write the numbers behind every exhibit",
+    "Concentration Index and inverse care law ratio of the locked ARC method",
+    "Number register of the text with the external figures and their sources, and the derived objects of the equity block",
+    "Every figure of the paper",
+    "Every table of the paper",
+    "Companion workbooks of the tables and of the exhibits",
+    "Province map from the boundaries in the folder of boundaries",
+    "Page style, contents panel, phone layout and reference style",
+    "Quarto project: options of the page, and the step that inlines the theme stylesheets after rendering",
+    "The sources cited in the text",
+    "Lookup of the ICD-10 names, the province codes, and the companion tables of the earlier edition and the published table of the registered facility"),
+  Reads = c("all of the below", "R/arc_style.R", "Dataverse: Nesting/Reguler (member, FKRTL, seven FKTP partitions)", "the list of 00_extract, data/lookup_province.csv", "the list of 01_clean, data/frozen/mf_geo.csv",
+            "00_extract, 01_clean, 02_tables", "list A, patient table", "patient table", "list A, patient table, data/frozen/edition_2026-11-08/", "list A, register of numbers", "list A, register of numbers",
+            "list A, record of exhibits", "geo/", "-", "-", "-", "-"),
+  Writes = c("the page of the paper", "-", "-", "-", "-", "-", "outputs/tables/*.csv", "-", "outputs/_numbers.csv", "outputs/tables/*.csv", "outputs/tables/*.csv", "outputs/*.xlsx", "-", "-", "-", "-", "-"),
+  check.names = FALSE))
+```
+
+*Note.* The numbers behind every exhibit are written to the folder of outputs when the paper is rendered. *Source:* this study.
+
+```{r}
+#| label: code-listing
+#| echo: false
+#| results: asis
+# Print every script of the pipeline as a folded code block, so readers see the code that made the numbers. Reads the scripts of R/.
+for (.f in c("R/00_extract.R", "R/01_clean.R", "R/02_tables.R", "R/arc_equity.R", "R/arc_map.R")) {
+  cat("<details><summary>", .f, "</summary>\n\n```r\n", paste(readLines(.f, warn = FALSE), collapse = "\n"), "\n```\n\n</details>\n\n", sep = "")
+}
+```

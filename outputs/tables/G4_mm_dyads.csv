@@ -1,0 +1,13 @@
+"pair","n_pts","wt_pts"
+"Hypertension (I10-15) + Diabetes (E10-14)",35581,3120771
+"Hypertension (I10-15) + Osteoarthritis (M15-19)",25290,2117468
+"Hypertension (I10-15) + Ischaemic heart disease (I20-25)",23290,2050828
+"Hypertension (I10-15) + Chronic respiratory disease (J40-47)",22712,1917168
+"Hypertension (I10-15) + Heart failure (I50)",21936,1920115
+"Hypertension (I10-15) + Stroke (I60-69)",21902,1990558
+"Ischaemic heart disease (I20-25) + Heart failure (I50)",15922,1436889
+"Diabetes (E10-14) + Osteoarthritis (M15-19)",12164,1004287
+"Hypertension (I10-15) + Anaemia (D50-64)",12031,1029395
+"Diabetes (E10-14) + Ischaemic heart disease (I20-25)",11589,1027741
+"Hypertension (I10-15) + Chronic kidney disease (N17-19)",10812,961303
+"Diabetes (E10-14) + Heart failure (I50)",10401,920251

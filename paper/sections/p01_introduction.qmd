@@ -1,0 +1,25 @@
+# Introduction {#sec-intro}
+
+## Older people and the national health insurance
+
+**Populations are ageing worldwide, and Indonesia must plan health services for a growing number of older people.** The World Health Organization defines healthy ageing as preserving functional ability, a combination of a person's intrinsic capacity, the environment and the interaction between intrinsic capacity and the environment [@beard2016]. The Decade of Healthy Ageing 2021-2030 is the second action plan of the World Health Organization's global strategy on ageing and health. The 2017 guideline on integrated care for older people recommends community-level care for declines in intrinsic capacity [@who2020decade; @who2017icope]. The Indonesian regulation on health services for older people at the community health centre (*Puskesmas*) defines a person aged 60 years or more as an older person (*lanjut usia*). The regulation defines a geriatric patient as an older person with several diseases or a decline in organ, psychological or social function [@permenkes67]. The regulation on geriatric services in hospitals sets four levels of hospital geriatric capability [@permenkes79]. A 2023 survey of `r N$ext_marta_n$text` community-dwelling adults aged 60 years or more estimated that between `r N$ext_marta_lo$text` and `r N$ext_marta_hi$text` of older adults had a long-term care need. The estimate depended on whether the definition required limitation in two activities of daily living with cognitive impairment or only one limitation of any kind [@marta2026].
+
+The social security agency BPJS Kesehatan has operated the national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), since 2014, and JKN covers most of the population [@agustina2019; @mboi2018]. Programme managers at the Ministry of Health and BPJS Kesehatan need to know how many older people JKN serves and how older people enter care. Programme managers also need to know what conditions claims record, what care costs and whether service is equal across regions and membership segments. Claims capture little of older people's need for long-term care. A companion survey analysis examines functional limitation and household support. The paper describes the evidence from JKN claims.
+
+## What claims can and cannot show
+
+**Claims describe only older people who reach a covered service.** A person appears in claims only when a facility records a visit and submits a claim. Claims omit older people who never reach a facility, use services outside the scheme or receive family care at home. The served population is therefore a floor under the number of older people who need care. Claims contain no blood pressure, laboratory values or functional scores, so claims cannot show how well a chronic condition is controlled or how dependent a person is. Claims record steps in the pathway through the health system, including a primary care visit, referral, hospital outpatient visit or admission. Claims also record each diagnosis, length of stay, verified amount paid, membership segment and the member's province.
+
+The BPJS Kesehatan Sample Data contain a member sample and the sampled members' claims from 2015 to 2024. The weights project the sample to all members [@fatimah2025]. Using the same data source, a recent study described older adults' use of mental health services [@mahwati2025]. Another study of the sample data described potentially preventable hospitalisations in 2023 and found higher rates in older age groups [@solikha2026]. The paper describes older people's pathway from primary care to hospital, the geriatric syndromes and chronic conditions recorded in claims, hospital care costs and service equality over ten years.
+
+## Research questions
+
+The paper answers seven questions, each linked to a results section and to the hypotheses in @sec-framework.
+
+1. **Size, trend and profile.** How many people aged 60 years or more does JKN serve each year? How has the number changed from 2015 to 2024, and who are the patients by age, sex, membership segment and island?
+2. **Pathway.** Through which door do older people enter the scheme? How do older people use primary and hospital care, and how does referral connect the two?
+3. **Hospital care.** How long do older people stay in hospital? How severe are admissions, and which diagnoses bring older people to hospital?
+4. **Geriatric syndromes and outcomes.** Which geriatric syndromes reach the claims? How many admissions concern conditions that primary care could prevent, and what follows an admission?
+5. **Multimorbidity.** How many chronic conditions do older patients carry, and which conditions occur together?
+6. **Cost.** What does the scheme pay for older people's hospital care, and for which services and patients?
+7. **Equality.** Does service use differ between provinces and membership segments?

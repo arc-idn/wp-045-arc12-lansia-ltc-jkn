@@ -1,0 +1,15 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size, trend and profile.** JKN served `r N$el24$text` million patients aged 60 years or more in 2024, `r N$el_fold$text` times the 2015 number, after a fall of `r N$dip20$text` in 2020. Most patients were women (`r N$fem_el$text`), most lived on Java (`r N$java_el$text`) and most belonged to the subsidised segments (`r N$pbi_el$text`).
+
+**RQ2, pathway.** Of the patients, `r N$e_fktp$text` entered through primary care, and the share admitted directly rose with age from `r N$eb2_inp$text` to `r N$eb4_inp$text`. Both levels of care were used by `r N$cov_both$text` of patients. About two thirds of hospital claims from 2019 record a referral number from primary care, and `r N$rg_same$text` of inpatient claims stayed within the district.
+
+**RQ3, hospital care.** The median stay ranges from `r N$los_med2$text` to `r N$los_med4$text` days, and `r N$sev_mild$text` of episodes are mild. The most frequent principal diagnoses of admissions are heart failure, dyspnoea and dyspepsia.
+
+**RQ4, geriatric syndromes and outcomes.** Cataract, acute stroke and pneumonia are the most frequent syndromes in the claims, and dementia (`r N$g_dem$text`) and frailty (`r N$g_frail$text`) are rarely recorded. Conditions that primary care can often prevent account for `r N$acsc_pct$text` of inpatient episodes. Readmission within 30 days follows `r N$rd30$text` of discharges.
+
+**RQ5, multimorbidity.** In the weighted distribution, `r N$mm_ge2$text` of patients carry two or more recorded conditions; hypertension (`r N$c_ht$text`) and diabetes (`r N$c_dm$text`) are the most frequent conditions, and hypertension with diabetes is the most frequent pair.
+
+**RQ6, cost.** Verified hospital spending rose from IDR `r N$cost15$text` trillion to IDR `r N$cost24$text` trillion. The top 10% of patients account for `r N$par10$text` of verified spending. Cost per patient rises with the number of conditions.
+
+**RQ7, equality.** Across provinces, the served rate ranges from `r N$sr_papua$text` to `r N$sr_yog$text` per 1,000 elderly members, and non-PBI patients use `r N$icl_vis$text` times the visits of PBI patients, with a weak gradient in the share ever admitted.

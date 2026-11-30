@@ -1,0 +1,70 @@
+{
+"paper": 45,
+"figures": 25,
+"figure_edits": {
+"8": [
+[
+"'url(#cpNTMuMTR8NTU4LjA3fDUuOTh8MjU3LjYw)'>\n<rect x='53.14' y='5.98' width='504.92' height='251.62' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />\n",
+"<rect x='203.42' y='10.91' width='84.15' height='201.05' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1878A5;' ",
+"",
+1024
+],
+[
+"ct x='443.86' y='205.55' width='84.15' height='52.05' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #5B6E85;' />\n",
+"<text x='245.50' y='114.69' text-anchor='middle' style='font-size: 9.10px; font-weight: bold;fill: #FFFFFF; font-family: \"Arial\";' textLength='25.80px' lengthAd",
+"",
+1024
+],
+[
+"91 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='53.14,257.60 558.07,257.60 ' style='stroke-width: 0.75; stroke-linecap: square;' />\n",
+"<polyline points='245.50,260.59 245.50,257.60 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='365.72,260.59 365.72,257.60 ' style='stro",
+"",
+256
+],
+[
+".60 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='485.94,260.59 485.94,257.60 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n",
+"<text x='245.50' y='270.85' text-anchor='middle' style='font-size: 11.00px; font-family: \"Arial\";' textLength='87.70px' lengthAdjust='spacingAndGlyphs'>Young-ol",
+"",
+512
+]
+]
+},
+"text_edits": [
+[
+"int and age group at the first contact, sample. ",
+"Source: BPJS Kesehatan Sample Data, regular samp",
+"Patients whose first observed contact falls before the age of 60 years are not shown. ",
+128
+],
+[
+"int and age group at the first contact, sample. ",
+"Source: BPJS Kesehatan Sample Data, regular samp",
+"Patients whose first observed contact falls before the age of 60 years are not shown. ",
+128
+],
+[
+"f mild severity, 25.4% moderate and 10.8% severe",
+".</strong> Severity comes from the level coded o",
+" or of another code",
+128
+],
+[
+"everity of the inpatient episodes of the elderly",
+".</figcaption>\n<div aria-describedby=\"tbl-severi",
+"",
+512
+],
+[
+"ss=\"odd\">\n<td style=\"text-align: left;\">4 Severe",
+"</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>\n</fi",
+" or other code</td>\n<td style=\"text-align: right;\">22,583</td>\n<td style=\"text-align: right;\">2,164,340</td>\n<td style=\"text-align: right;\">10.8",
+1024
+],
+[
+" and 4 for severe. Code 1 labels outpatient care",
+". <em>Source:</em> BPJS Kesehatan Sample Data, r",
+"; episodes with another code, fewer than 10, are counted with the severe episodes",
+128
+]
+]
+}

@@ -1,0 +1,54 @@
+{
+ "tree": [
+  [
+   "code/R/02_tables.R",
+   "6  First contact",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/arc_equity.R",
+   "5 contact",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p05_methods.qmd",
+   "1 counts patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p06_results.qmd",
+   "five elderly patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p08_discussion.qmd",
+   "five patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/01_clean.R",
+   "2 of 8 Nov",
+   "code comment 'orchestrator decision 2 of 8 Nov 2026', a decision number and a date, not a count"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "1 counts patients",
+   "Question",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "five elderly patients",
+   "Four in",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "five patients",
+   "n 2015 to 13.3 million in 2024. Four in",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

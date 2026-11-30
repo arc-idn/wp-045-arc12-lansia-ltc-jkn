@@ -1,0 +1,7 @@
+"Step","Patients (sample)"
+"Regular sample members aged 45 or more (latest snapshot)",871994
+"Analysis cohort: aged 45 or more with at least one claim (FKTP or FKRTL)",590123
+"Of whom patients with a primary care (FKTP) claim",552852
+"Of whom patients with a hospital (FKRTL) claim",334727
+"Of whom patients with at least one inpatient stay",209887
+"Elderly cohort: aged 60 or more with at least one claim",246075

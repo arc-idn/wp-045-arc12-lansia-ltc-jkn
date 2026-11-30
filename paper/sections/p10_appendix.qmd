@@ -1,0 +1,68 @@
+# Appendix {.unnumbered}
+
+## A.1 Values that depend on how the diagnosis fields are read {#sec-appendix-changes .unnumbered}
+
+Using only the admission diagnosis (FKL15A) and the list of further diagnoses in hospital claims misses conditions in the early years because the admission diagnosis is empty in 2015 and 2016 and for part of 2017 and 2018. The analysis also reads the primary and two secondary diagnosis fields, in line with the standard for the principal diagnosis in JKN claims. @tbl-changes lists every value that depends on the rule. The rule also affects the most frequent diagnoses (@tbl-entry-dx, @tbl-inp-dx, @tbl-out-dx), pairs of conditions (@tbl-dyads) and multimorbidity by age group (@tbl-mm-band). The tables report the values under the rule. Counts of patients, claims, visits and cost do not depend on the rule, because the rule affects only the recorded conditions and the diagnoses of claims.
+
+```{r}
+#| label: tbl-changes
+#| tbl-cap: "Values that depend on the diagnosis fields, read in two ways"
+t_changes()
+```
+
+*Note.* Each row states the unit. Shares are for elderly patients in the sample unless the row says weighted. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## A.2 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+Every table and figure of the earlier edition is kept. @tbl-exhibit-map gives the new place of each exhibit; the earlier edition named the exhibits by the letter of a section of the report.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this paper"
+tab(data.frame(
+  `Earlier edition` = c(paste("Table", c("L0.1", "1", "L0.2", "A.1", "A.3", "KP.1", "KP.2", "KP.3", "B.1", "B.2", "D.2", "D.3", "E.1", "C.3", "C.4", "C.5", "F.4", "G.2", "G.4", "H.2", "H.3", "H.4", "I.2", "I.3", "J.1", "J.2", "J.3", "J.4", "J.4b", "J.4b (gradient)", "Q.1")),
+                        paste("Figure", c("A.1", "A.2", "A.3", "KP.1", "KP.2", "KP.3", "KP.4", "B.1", "C.1", "C.2", "F.1", "F.2", "F.3", "G.1", "G.2", "H.1", "I.1", "I.2", "J.2", "J.3", "J.4", "J.5", "J.6"))),
+  `This paper` = c("@tbl-cohort", "@tbl-characteristics", "@tbl-strata", "@tbl-prev-year", "@tbl-geo-prov", "@tbl-entry", "@tbl-entry-class", "@tbl-entry-dx", "@tbl-fktp-dx", "@tbl-coverage", "@tbl-referrer", "@tbl-referral-geo",
+                   "@tbl-member-faskes", "@tbl-severity", "@tbl-inp-dx", "@tbl-out-dx", "@tbl-outcomes", "@tbl-mm-band", "@tbl-dyads", "@tbl-cost-band", "@tbl-cbg", "@tbl-pareto", "@tbl-equity-seg", "@tbl-repr", "@tbl-stable",
+                   "@tbl-deserts", "@tbl-cost-mm", "@tbl-ci", "@tbl-icl", "@tbl-ses", "@tbl-qa",
+                   "@fig-prev-year", "@fig-pyramid", "@fig-geo-island", "@fig-visiting", "@fig-entry-overall", "@fig-entry-band", "@fig-entry-seg-year", "@fig-fktp-dx", "@fig-util-year", "@fig-los-band", "@fig-geri", "@fig-geri-band",
+                   "@fig-acsc", "@fig-mm-dist", "@fig-chronic", "@fig-cost-year", "@fig-served-prov", "@fig-map", "@fig-covid", "@fig-deserts", "@fig-cost-mm", "@fig-pairs", "@fig-ses"),
+  check.names = FALSE))
+```
+
+*Note.* The paper adds the conceptual diagram (@fig-framework), the table of hypotheses (@tbl-hypotheses), the table of assumptions (@tbl-assumptions) and the table of referral by year (@tbl-referral-year). *Source:* this study.
+
+## A.3 Companion files {#sec-appendix-companions .unnumbered}
+
+Each exhibit has a companion file with the numbers behind the table or figure. One workbook contains one sheet per exhibit, and a second contains the analysis tables. A list of every number quoted in the text accompanies the files.
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revision .unnumbered}
+
+```{r}
+#| label: tbl-revision
+#| tbl-cap: "Revision history"
+# Formal revision history of the report: edition, date and what changed. Reads the register of numbers for the figures quoted.
+tab(data.frame(
+  Edition = c("1", "2", "3", "4", "5", "6", "7", "8"),
+  Date = c("20 June 2026", "3 July 2026", "8 November 2026", "19 November 2026", "20 November 2026", "24 November 2026", "26 November 2026", "28 November 2026"),
+  `What changed` = c(
+    "First edition: the report and a separate figure atlas, in English and Indonesian.",
+    "Second edition: the report re-issued in English and Indonesian, with a reproducible English edition; the separate figure atlas was not carried over.",
+    "The cleaning and analysis were rebuilt as scripts that read the raw BPJS sample from the ARC Dataverse, because the database engine of the earlier editions was not kept. The severity labels of inpatient episodes were corrected (code 2 is mild, 3 moderate, 4 severe), the island shares of the general elderly population leave out members with an unknown province, and the cost is labelled as the verified amount.",
+    paste0("Rewritten as a paper with an abstract, seven research questions, a conceptual framework with six hypotheses, data, methods, results by question, a discussion, data still required, answers and references, with the code listed in an appendix. ",
+           "Every table and figure of the third edition is kept. The primary diagnosis fields are now read for the case definition (@tbl-changes): hypertension in ", N$c_ht$text, " of the elderly patients (", N$o_ht$text, " before), diabetes in ", N$c_dm$text,
+           " (", N$o_dm$text, "), ischaemic heart disease in ", N$c_ihd$text, " (", N$o_ihd$text, "), heart failure in ", N$c_hf$text, " (", N$o_hf$text, "), stroke in ", N$c_stroke$text, " (", N$o_stroke$text, "), chronic respiratory disease in ", N$c_copd$text,
+           " (", N$o_copd$text, ") and two or more conditions in ", N$mm2_el$text, " of the patients in the sample (", N$o_mm2$text, "). ",
+           "Corrections of the text: severe inpatient episodes are ", N$sev_sev$text, " (the earlier note gave ", N$o_sev_note$text, "); the referral number from primary care is recorded from 2018 (", N$rr18$text, " of hospital claims) and for between ", N$rr19$text, " and ", N$rr20$text, " from 2019; the comparison of the age groups of patients and members is marked as not like for like. ",
+           "Statements without a source that could be checked were removed: the population shares, the dependency ratio and the projection for 2045, the prevalence of measured hypertension and the physician diagnosis by age, and the functional independence of older people. ",
+           "Literature was added, with every figure quoted checked in the abstract of the source. The text was rewritten in connected prose and edited for plain wording. Colours follow the palette of the centre."),
+    "Colours of the Global Long-Term Care series (the palette of the Aging centre since 20 November 2026); numbers unchanged.",
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged.",
+    "JKN labels corrected from the BPJS dictionary: the names of the three-character diagnosis codes in the diagnosis tables and charts now follow the dictionary labels of the claims files; the membership segment names were already correct; numbers unchanged."),
+  check.names = FALSE))
+```
+
+*Note.* The edition number and date also appear on the cover. *Source:* this study.
